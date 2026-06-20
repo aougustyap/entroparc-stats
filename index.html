@@ -183,9 +183,7 @@ async function loadData() {
 
     // Try multiple CORS proxies as fallbacks
     const proxies = [
-      csv => 'https://corsproxy.io/?' + encodeURIComponent(csv),
-      csv => 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(csv),
-      csv => 'https://thingproxy.freeboard.io/fetch/' + encodeURIComponent(csv),
+      csv => 'https://corsproxy.io/?' + encodeURIComponent(csv)
     ];
 
     let csvText = null;
@@ -194,7 +192,7 @@ async function loadData() {
     for (const makeProxy of proxies) {
       try {
         const proxyUrl = makeProxy(url);
-        const res = await fetch(proxyUrl);
+        const res = await fetch(proxyUrl, { cache: 'no-store' });
         if (!res.ok) continue;
         const text = await res.text();
         if (text && text.includes(',') && text.length > 50) {
